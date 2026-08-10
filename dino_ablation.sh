@@ -1,17 +1,4 @@
 #!/bin/bash
-#SBATCH --job-name=nom_du_job
-#SBATCH -A ouo@h100
-#SBATCH --qos=qos_gpu_h100-t4
-#SBATCH --gres gpu:1                                                                                                                                                                   
-#SBATCH --constraint=h100
-#SBATCH --cpus-per-task=20
-#SBATCH --time=30:00:00                       # Temps maximum d'exécution (HH:MM:SS) 
-#SBATCH --output=/lustre/fswork/projects/rech/ouo/umc19ta/msvlm/resultats_%j.out             # Fichier de sortie
-#SBATCH --error=/lustre/fswork/projects/rech/ouo/umc19ta/msvlm/erreurs_%j.err                # Fichier d'erreur
-module load arch/h100
-module load pytorch-gpu/py3/2.4.0
-
-
 size=Tiny
 exps_dir=msgdino_exps/ablation/
 for dataset in flir m3fd
