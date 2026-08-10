@@ -1,0 +1,248 @@
+{
+  "images": [
+    {
+      "file_name": "04047.png",
+      "height": 768,
+      "width": 1024,
+      "id": 2183
+    },
+    {
+      "file_name": "02048.png",
+      "height": 768,
+      "width": 1024,
+      "id": 1397
+    },
+    {
+      "file_name": "03731.png",
+      "height": 768,
+      "width": 1024,
+      "id": 549
+    },
+    {
+      "file_name": "03734.png",
+      "height": 768,
+      "width": 1024,
+      "id": 1628
+    },
+    {
+      "file_name": "02366.png",
+      "height": 768,
+      "width": 1024,
+      "id": 2748
+    },
+    {
+      "file_name": "02082.png",
+      "height": 768,
+      "width": 1024,
+      "id": 1093
+    },
+    {
+      "file_name": "00089.png",
+      "height": 768,
+      "width": 1024,
+      "id": 3043
+    },
+    {
+      "file_name": "00454.png",
+      "height": 768,
+      "width": 1024,
+      "id": 106
+    },
+    {
+      "file_name": "00494.png",
+      "height": 768,
+      "width": 1024,
+      "id": 2827
+    }
+  ],
+  "annotations": [
+    {
+      "image_id": 2183,
+      "bbox": [
+        622,
+        369,
+        67,
+        192
+      ],
+      "category_id": 0,
+      "iscrowd": 0,
+      "id": 17676,
+      "area": 12864
+    },
+    {
+      "image_id": 2183,
+      "bbox": [
+        407,
+        339,
+        72,
+        238
+      ],
+      "category_id": 0,
+      "iscrowd": 0,
+      "id": 17677,
+      "area": 17136
+    },
+    {
+      "image_id": 1397,
+      "bbox": [
+        853,
+        592,
+        101,
+        49
+      ],
+      "category_id": 2,
+      "iscrowd": 0,
+      "id": 11376,
+      "area": 4949
+    },
+    {
+      "image_id": 1397,
+      "bbox": [
+        367,
+        592,
+        214,
+        89
+      ],
+      "category_id": 2,
+      "iscrowd": 0,
+      "id": 11382,
+      "area": 19046
+    },
+    {
+      "image_id": 549,
+      "bbox": [
+        332,
+        272,
+        199,
+        286
+      ],
+      "category_id": 3,
+      "iscrowd": 0,
+      "id": 4438,
+      "area": 56914
+    },
+    {
+      "image_id": 1628,
+      "bbox": [
+        132,
+        237,
+        381,
+        368
+      ],
+      "category_id": 3,
+      "iscrowd": 0,
+      "id": 13237,
+      "area": 140208
+    },
+    {
+      "image_id": 2748,
+      "bbox": [
+        455,
+        584,
+        134,
+        127
+      ],
+      "category_id": 1,
+      "iscrowd": 0,
+      "id": 22371,
+      "area": 17018
+    },
+    {
+      "image_id": 2748,
+      "bbox": [
+        598,
+        592,
+        104,
+        78
+      ],
+      "category_id": 1,
+      "iscrowd": 0,
+      "id": 22372,
+      "area": 8112
+    },
+    {
+      "image_id": 1093,
+      "bbox": [
+        198,
+        579,
+        185,
+        87
+      ],
+      "category_id": 5,
+      "iscrowd": 0,
+      "id": 8821,
+      "area": 16095
+    },
+    {
+      "image_id": 3043,
+      "bbox": [
+        796,
+        409,
+        147,
+        73
+      ],
+      "category_id": 5,
+      "iscrowd": 0,
+      "id": 24586,
+      "area": 10731
+    },
+    {
+      "image_id": 106,
+      "bbox": [
+        170,
+        109,
+        63,
+        142
+      ],
+      "category_id": 4,
+      "iscrowd": 0,
+      "id": 764,
+      "area": 8946
+    },
+    {
+      "image_id": 2827,
+      "bbox": [
+        262,
+        143,
+        49,
+        116
+      ],
+      "category_id": 4,
+      "iscrowd": 0,
+      "id": 22958,
+      "area": 5684
+    }
+  ],
+  "categories": [
+    {
+      "supercategory": "People",
+      "id": 0,
+      "name": "person"
+    },
+    {
+      "supercategory": "Car",
+      "id": 1,
+      "name": "car"
+    },
+    {
+      "supercategory": "Bus",
+      "id": 2,
+      "name": "bus"
+    },
+    {
+      "supercategory": "Motorcycle",
+      "id": 3,
+      "name": "motorcycle"
+    },
+    {
+      "supercategory": "Lamp",
+      "id": 4,
+      "name": "traffic light"
+    },
+    {
+      "supercategory": "Truck",
+      "id": 5,
+      "name": "truck"
+    }
+  ]
+}

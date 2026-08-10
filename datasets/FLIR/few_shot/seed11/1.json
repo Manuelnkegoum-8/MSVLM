@@ -1,0 +1,94 @@
+{
+    "images": [
+        {
+            "file_name_IR": "FLIR_04152_PreviewData.jpeg",
+            "file_name_RGB": "FLIR_04152_RGB.jpg",
+            "height": 512,
+            "width": 640,
+            "id": 4152
+        },
+        {
+            "file_name_IR": "FLIR_01985_PreviewData.jpeg",
+            "file_name_RGB": "FLIR_01985_RGB.jpg",
+            "height": 512,
+            "width": 640,
+            "id": 1985
+        },
+        {
+            "file_name_IR": "FLIR_03273_PreviewData.jpeg",
+            "file_name_RGB": "FLIR_03273_RGB.jpg",
+            "height": 512,
+            "width": 640,
+            "id": 3273
+        }
+    ],
+    "annotations": [
+        {
+            "area": 4221,
+            "iscrowd": 0,
+            "bbox": [
+                268,
+                223,
+                67,
+                63
+            ],
+            "category_id": 2,
+            "ignore": 0,
+            "segmentation": [],
+            "image_id": 4152,
+            "id": 30981
+        },
+        {
+            "area": 1209,
+            "iscrowd": 0,
+            "bbox": [
+                132,
+                225,
+                39,
+                31
+            ],
+            "category_id": 1,
+            "ignore": 0,
+            "segmentation": [],
+            "image_id": 1985,
+            "id": 16626
+        },
+        {
+            "area": 2701,
+            "iscrowd": 0,
+            "bbox": [
+                539,
+                209,
+                37,
+                73
+            ],
+            "category_id": 3,
+            "ignore": 0,
+            "segmentation": [],
+            "image_id": 3273,
+            "id": 7899
+        }
+    ],
+    "categories": [
+        {
+            "supercategory": "none",
+            "id": 1,
+            "name": "bicycle"
+        },
+        {
+            "supercategory": "none",
+            "id": 2,
+            "name": "car"
+        },
+        {
+            "supercategory": "none",
+            "id": 3,
+            "name": "person"
+        },
+        {
+            "supercategory": "none",
+            "id": 4,
+            "name": "dog"
+        }
+    ]
+}

@@ -1,0 +1,351 @@
+{
+    "images": [
+        {
+            "file_name_IR": "FLIR_01239_PreviewData.jpeg",
+            "file_name_RGB": "FLIR_01239_RGB.jpg",
+            "height": 512,
+            "width": 640,
+            "id": 1239
+        },
+        {
+            "file_name_IR": "FLIR_01839_PreviewData.jpeg",
+            "file_name_RGB": "FLIR_01839_RGB.jpg",
+            "height": 512,
+            "width": 640,
+            "id": 1839
+        },
+        {
+            "file_name_IR": "FLIR_02874_PreviewData.jpeg",
+            "file_name_RGB": "FLIR_02874_RGB.jpg",
+            "height": 512,
+            "width": 640,
+            "id": 2874
+        },
+        {
+            "file_name_IR": "FLIR_02805_PreviewData.jpeg",
+            "file_name_RGB": "FLIR_02805_RGB.jpg",
+            "height": 512,
+            "width": 640,
+            "id": 2805
+        },
+        {
+            "file_name_IR": "FLIR_03115_PreviewData.jpeg",
+            "file_name_RGB": "FLIR_03115_RGB.jpg",
+            "height": 512,
+            "width": 640,
+            "id": 3115
+        },
+        {
+            "file_name_IR": "FLIR_02664_PreviewData.jpeg",
+            "file_name_RGB": "FLIR_02664_RGB.jpg",
+            "height": 512,
+            "width": 640,
+            "id": 2664
+        },
+        {
+            "file_name_IR": "FLIR_01748_PreviewData.jpeg",
+            "file_name_RGB": "FLIR_01748_RGB.jpg",
+            "height": 512,
+            "width": 640,
+            "id": 1748
+        },
+        {
+            "file_name_IR": "FLIR_01778_PreviewData.jpeg",
+            "file_name_RGB": "FLIR_01778_RGB.jpg",
+            "height": 512,
+            "width": 640,
+            "id": 1778
+        },
+        {
+            "file_name_IR": "FLIR_02616_PreviewData.jpeg",
+            "file_name_RGB": "FLIR_02616_RGB.jpg",
+            "height": 512,
+            "width": 640,
+            "id": 2616
+        },
+        {
+            "file_name_IR": "FLIR_05281_PreviewData.jpeg",
+            "file_name_RGB": "FLIR_05281_RGB.jpg",
+            "height": 512,
+            "width": 640,
+            "id": 5281
+        },
+        {
+            "file_name_IR": "FLIR_03499_PreviewData.jpeg",
+            "file_name_RGB": "FLIR_03499_RGB.jpg",
+            "height": 512,
+            "width": 640,
+            "id": 3499
+        },
+        {
+            "file_name_IR": "FLIR_07828_PreviewData.jpeg",
+            "file_name_RGB": "FLIR_07828_RGB.jpg",
+            "height": 512,
+            "width": 640,
+            "id": 7828
+        },
+        {
+            "file_name_IR": "FLIR_07116_PreviewData.jpeg",
+            "file_name_RGB": "FLIR_07116_RGB.jpg",
+            "height": 512,
+            "width": 640,
+            "id": 7116
+        },
+        {
+            "file_name_IR": "FLIR_07162_PreviewData.jpeg",
+            "file_name_RGB": "FLIR_07162_RGB.jpg",
+            "height": 512,
+            "width": 640,
+            "id": 7162
+        }
+    ],
+    "annotations": [
+        {
+            "area": 1820,
+            "iscrowd": 0,
+            "bbox": [
+                125,
+                192,
+                52,
+                35
+            ],
+            "category_id": 2,
+            "ignore": 0,
+            "segmentation": [],
+            "image_id": 1239,
+            "id": 9499
+        },
+        {
+            "area": 2322,
+            "iscrowd": 0,
+            "bbox": [
+                325,
+                223,
+                54,
+                43
+            ],
+            "category_id": 2,
+            "ignore": 0,
+            "segmentation": [],
+            "image_id": 1839,
+            "id": 8000
+        },
+        {
+            "area": 3300,
+            "iscrowd": 0,
+            "bbox": [
+                -1,
+                226,
+                55,
+                60
+            ],
+            "category_id": 2,
+            "ignore": 0,
+            "segmentation": [],
+            "image_id": 1839,
+            "id": 8002
+        },
+        {
+            "area": 95710,
+            "iscrowd": 0,
+            "bbox": [
+                -1,
+                175,
+                563,
+                170
+            ],
+            "category_id": 2,
+            "ignore": 0,
+            "segmentation": [],
+            "image_id": 2874,
+            "id": 14699
+        },
+        {
+            "area": 2592,
+            "iscrowd": 0,
+            "bbox": [
+                176,
+                200,
+                54,
+                48
+            ],
+            "category_id": 2,
+            "ignore": 0,
+            "segmentation": [],
+            "image_id": 2805,
+            "id": 29896
+        },
+        {
+            "area": 10492,
+            "iscrowd": 0,
+            "bbox": [
+                553,
+                247,
+                86,
+                122
+            ],
+            "category_id": 1,
+            "ignore": 0,
+            "segmentation": [],
+            "image_id": 3115,
+            "id": 29586
+        },
+        {
+            "area": 1189,
+            "iscrowd": 0,
+            "bbox": [
+                400,
+                241,
+                29,
+                41
+            ],
+            "category_id": 1,
+            "ignore": 0,
+            "segmentation": [],
+            "image_id": 2664,
+            "id": 17745
+        },
+        {
+            "area": 1320,
+            "iscrowd": 0,
+            "bbox": [
+                0,
+                236,
+                40,
+                33
+            ],
+            "category_id": 1,
+            "ignore": 0,
+            "segmentation": [],
+            "image_id": 1748,
+            "id": 10760
+        },
+        {
+            "area": 3050,
+            "iscrowd": 0,
+            "bbox": [
+                460,
+                270,
+                50,
+                61
+            ],
+            "category_id": 1,
+            "ignore": 0,
+            "segmentation": [],
+            "image_id": 1778,
+            "id": 9667
+        },
+        {
+            "area": 1536,
+            "iscrowd": 0,
+            "bbox": [
+                11,
+                229,
+                24,
+                64
+            ],
+            "category_id": 1,
+            "ignore": 0,
+            "segmentation": [],
+            "image_id": 2616,
+            "id": 12450
+        },
+        {
+            "area": 1800,
+            "iscrowd": 0,
+            "bbox": [
+                19,
+                215,
+                25,
+                72
+            ],
+            "category_id": 3,
+            "ignore": 0,
+            "segmentation": [],
+            "image_id": 5281,
+            "id": 17255
+        },
+        {
+            "area": 3648,
+            "iscrowd": 0,
+            "bbox": [
+                53,
+                201,
+                38,
+                96
+            ],
+            "category_id": 3,
+            "ignore": 0,
+            "segmentation": [],
+            "image_id": 3499,
+            "id": 9259
+        },
+        {
+            "area": 3800,
+            "iscrowd": 0,
+            "bbox": [
+                526,
+                212,
+                38,
+                100
+            ],
+            "category_id": 3,
+            "ignore": 0,
+            "segmentation": [],
+            "image_id": 7828,
+            "id": 31781
+        },
+        {
+            "area": 1104,
+            "iscrowd": 0,
+            "bbox": [
+                137,
+                231,
+                23,
+                48
+            ],
+            "category_id": 3,
+            "ignore": 0,
+            "segmentation": [],
+            "image_id": 7116,
+            "id": 29878
+        },
+        {
+            "area": 3066,
+            "iscrowd": 0,
+            "bbox": [
+                389,
+                248,
+                42,
+                73
+            ],
+            "category_id": 3,
+            "ignore": 0,
+            "segmentation": [],
+            "image_id": 7162,
+            "id": 24658
+        }
+    ],
+    "categories": [
+        {
+            "supercategory": "none",
+            "id": 1,
+            "name": "bicycle"
+        },
+        {
+            "supercategory": "none",
+            "id": 2,
+            "name": "car"
+        },
+        {
+            "supercategory": "none",
+            "id": 3,
+            "name": "person"
+        },
+        {
+            "supercategory": "none",
+            "id": 4,
+            "name": "dog"
+        }
+    ]
+}

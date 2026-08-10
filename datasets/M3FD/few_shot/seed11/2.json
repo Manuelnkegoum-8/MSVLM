@@ -1,0 +1,260 @@
+{
+  "images": [
+    {
+      "file_name": "00273.png",
+      "height": 768,
+      "width": 1024,
+      "id": 1874
+    },
+    {
+      "file_name": "01538.png",
+      "height": 768,
+      "width": 1024,
+      "id": 1727
+    },
+    {
+      "file_name": "02471.png",
+      "height": 768,
+      "width": 1024,
+      "id": 3128
+    },
+    {
+      "file_name": "03876.png",
+      "height": 768,
+      "width": 1024,
+      "id": 3081
+    },
+    {
+      "file_name": "00100.png",
+      "height": 768,
+      "width": 1024,
+      "id": 964
+    },
+    {
+      "file_name": "03435.png",
+      "height": 768,
+      "width": 1024,
+      "id": 496
+    },
+    {
+      "file_name": "02368.png",
+      "height": 768,
+      "width": 1024,
+      "id": 2032
+    },
+    {
+      "file_name": "02636.png",
+      "height": 420,
+      "width": 780,
+      "id": 497
+    },
+    {
+      "file_name": "02532.png",
+      "height": 768,
+      "width": 1024,
+      "id": 316
+    },
+    {
+      "file_name": "02339.png",
+      "height": 768,
+      "width": 1024,
+      "id": 1803
+    },
+    {
+      "file_name": "00503.png",
+      "height": 768,
+      "width": 1024,
+      "id": 2911
+    }
+  ],
+  "annotations": [
+    {
+      "image_id": 1874,
+      "bbox": [
+        708,
+        416,
+        41,
+        146
+      ],
+      "category_id": 0,
+      "iscrowd": 0,
+      "id": 15233,
+      "area": 5986
+    },
+    {
+      "image_id": 1727,
+      "bbox": [
+        533,
+        488,
+        54,
+        80
+      ],
+      "category_id": 0,
+      "iscrowd": 0,
+      "id": 14035,
+      "area": 4320
+    },
+    {
+      "image_id": 3128,
+      "bbox": [
+        277,
+        480,
+        183,
+        172
+      ],
+      "category_id": 2,
+      "iscrowd": 0,
+      "id": 25234,
+      "area": 31476
+    },
+    {
+      "image_id": 3081,
+      "bbox": [
+        375,
+        283,
+        633,
+        374
+      ],
+      "category_id": 2,
+      "iscrowd": 0,
+      "id": 24885,
+      "area": 236742
+    },
+    {
+      "image_id": 964,
+      "bbox": [
+        215,
+        425,
+        64,
+        68
+      ],
+      "category_id": 3,
+      "iscrowd": 0,
+      "id": 7850,
+      "area": 4352
+    },
+    {
+      "image_id": 496,
+      "bbox": [
+        751,
+        657,
+        101,
+        88
+      ],
+      "category_id": 3,
+      "iscrowd": 0,
+      "id": 4082,
+      "area": 8888
+    },
+    {
+      "image_id": 2032,
+      "bbox": [
+        439,
+        592,
+        109,
+        103
+      ],
+      "category_id": 1,
+      "iscrowd": 0,
+      "id": 16445,
+      "area": 11227
+    },
+    {
+      "image_id": 2032,
+      "bbox": [
+        587,
+        596,
+        101,
+        75
+      ],
+      "category_id": 1,
+      "iscrowd": 0,
+      "id": 16446,
+      "area": 7575
+    },
+    {
+      "image_id": 497,
+      "bbox": [
+        476,
+        2,
+        304,
+        417
+      ],
+      "category_id": 5,
+      "iscrowd": 0,
+      "id": 4090,
+      "area": 126768
+    },
+    {
+      "image_id": 316,
+      "bbox": [
+        478,
+        626,
+        86,
+        95
+      ],
+      "category_id": 5,
+      "iscrowd": 0,
+      "id": 2544,
+      "area": 8170
+    },
+    {
+      "image_id": 1803,
+      "bbox": [
+        950,
+        483,
+        44,
+        110
+      ],
+      "category_id": 4,
+      "iscrowd": 0,
+      "id": 14619,
+      "area": 4840
+    },
+    {
+      "image_id": 2911,
+      "bbox": [
+        257,
+        161,
+        48,
+        105
+      ],
+      "category_id": 4,
+      "iscrowd": 0,
+      "id": 23550,
+      "area": 5040
+    }
+  ],
+  "categories": [
+    {
+      "supercategory": "People",
+      "id": 0,
+      "name": "person"
+    },
+    {
+      "supercategory": "Car",
+      "id": 1,
+      "name": "car"
+    },
+    {
+      "supercategory": "Bus",
+      "id": 2,
+      "name": "bus"
+    },
+    {
+      "supercategory": "Motorcycle",
+      "id": 3,
+      "name": "motorcycle"
+    },
+    {
+      "supercategory": "Lamp",
+      "id": 4,
+      "name": "traffic light"
+    },
+    {
+      "supercategory": "Truck",
+      "id": 5,
+      "name": "truck"
+    }
+  ]
+}
