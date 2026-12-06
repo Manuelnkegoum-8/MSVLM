@@ -4,7 +4,7 @@ import inspect
 import math
 import warnings
 from typing import List, Optional, Sequence, Tuple, Union
-
+from abc import ABCMeta, abstractmethod
 import cv2
 import mmcv
 import numpy as np
@@ -20,11 +20,13 @@ from mmengine.dataset import BaseDataset
 from mmengine.utils import is_str
 from numpy import random
 from mmdet.datasets.transforms import Pad as MMDET_Pad
+from mmdet.datasets.transforms import Mosaic as MMDET_Mosaic
+from mmdet.datasets.transforms import RandomAffine as MMDET_RandomAffine
 from mmdet.registry import TRANSFORMS
 from mmdet.structures.bbox import HorizontalBoxes, autocast_box_type
 from mmdet.structures.mask import BitmapMasks, PolygonMasks
 from mmdet.utils import log_img_scale
-
+import collections.abc
 try:
     from imagecorruptions import corrupt
 except ImportError:
@@ -46,6 +48,7 @@ __all__ = [
     'MSPhotoMetricDistortion',
     'MSMinIoURandomCrop',
     'MSExpand',
+    
 ]
 
 @TRANSFORMS.register_module()
@@ -148,6 +151,7 @@ class MSResize(Resize):
             results['img_shape'] = img_rgb.shape[:2]
             results['scale_factor'] = (w_scale, h_scale)
             results['keep_ratio'] = self.keep_ratio
+            
     
     @autocast_box_type()
     def transform(self, results: dict) -> dict:
@@ -208,16 +212,21 @@ class MSPhotoMetricDistortion(BaseTransform):
     """
 
     def __init__(self,
-                 brightness_delta: int = 32,
+                 brightness_delta: int = 10,
                  contrast_range: Sequence[Number] = (0.5, 1.5),
                  saturation_range: Sequence[Number] = (0.5, 1.5),
-                 hue_delta: int = 18,
+                 hue_delta: int = 12.75,
+                 swap_channels: bool = False,
+                 clip_val: int = 255,
                  prob=0.5) -> None:
         self.brightness_delta = brightness_delta
         self.contrast_lower, self.contrast_upper = contrast_range
         self.saturation_lower, self.saturation_upper = saturation_range
         self.hue_delta = hue_delta
         self.prob = prob
+        self.swap_channels = swap_channels
+        self.clip_val = clip_val
+
 
     @cache_randomness
     def _random_flags(self) -> Sequence[Number]:
@@ -226,7 +235,7 @@ class MSPhotoMetricDistortion(BaseTransform):
         contrast_flag = random.randint(2)
         saturation_flag = random.randint(2)
         hue_flag = random.randint(2)
-        swap_flag = random.randint(2)
+        swap_flag = random.randint(2) if self.swap_channels else 0
         delta_value = random.uniform(-self.brightness_delta,
                                      self.brightness_delta)
         alpha_value = random.uniform(self.contrast_lower, self.contrast_upper)
@@ -251,7 +260,6 @@ class MSPhotoMetricDistortion(BaseTransform):
         if random.random() > self.prob:
             return results
 
-
         assert 'img_rgb' in results, '`img_rgb` is not found in results'
         assert 'img_ir' in results, '`img_ir` is not found in results'
         img_rgb = results['img_rgb']
@@ -267,6 +275,10 @@ class MSPhotoMetricDistortion(BaseTransform):
         if brightness_flag:
             img_rgb += delta_value
             img_ir += delta_value
+            if self.clip_val > 0:
+                img_rgb = img_rgb.clip(0, self.clip_val)
+                img_ir = img_ir.clip(0, self.clip_val)
+
 
         # mode == 0 --> do random contrast first
         # mode == 1 --> do random contrast last
@@ -274,6 +286,9 @@ class MSPhotoMetricDistortion(BaseTransform):
             if contrast_flag:
                 img_rgb *= alpha_value
                 img_ir *= alpha_value
+                if self.clip_val > 0:
+                    img_rgb = img_rgb.clip(0, self.clip_val)
+                    img_ir = img_ir.clip(0, self.clip_val)
 
         # convert color from BGR to HSV
         img_rgb = mmcv.bgr2hsv(img_rgb)
@@ -307,13 +322,16 @@ class MSPhotoMetricDistortion(BaseTransform):
             if contrast_flag:
                 img_rgb *= alpha_value
                 img_ir *= alpha_value
+                if self.clip_val > 0:
+                    img_rgb = img_rgb.clip(0, self.clip_val)
+                    img_ir = img_ir.clip(0, self.clip_val)
 
         # randomly swap channels
         if swap_flag:
             img_rgb = img_rgb[..., swap_value]
             img_ir = img_ir[..., swap_value]
 
-        results['img'] = img_rgb
+        results['img_rgb'] = img_rgb
         results['img_ir'] = img_ir
         return results
 
@@ -716,8 +734,6 @@ def imrescale(
         return rescaled_img, scale_factor
     else:
         return rescaled_img
-    
-
 
 
 @TRANSFORMS.register_module()
@@ -766,3 +782,193 @@ class MSFixScaleResize(Resize):
 
 
 
+@TRANSFORMS.register_module()
+class MSMosaic(MMDET_Mosaic):
+   def transform(self, results: dict) -> dict:
+           """Mosaic transform function.
+   
+           Args:
+               results (dict): Result dict.
+   
+           Returns:
+               dict: Updated result dict.
+           """
+           if random.uniform(0, 1) > self.prob:
+               return results
+   
+           assert 'mix_results' in results
+           mosaic_bboxes = []
+           mosaic_bboxes_labels = []
+           mosaic_ignore_flags = []
+           if len(results['img_rgb'].shape) == 3:
+               mosaic_img = np.full(
+                   (int(self.img_scale[1] * 2), int(self.img_scale[0] * 2), 3),
+                   self.pad_val,
+                   dtype=results['img_rgb'].dtype)
+               mosaic_img_ir = np.full(
+                   (int(self.img_scale[1] * 2), int(self.img_scale[0] * 2), 3),
+                   self.pad_val,
+                   dtype=results['img_ir'].dtype)
+           else:
+               mosaic_img = np.full(
+                   (int(self.img_scale[1] * 2), int(self.img_scale[0] * 2)),
+                   self.pad_val,
+                   dtype=results['img_rgb'].dtype)
+               mosaic_img_ir = np.full(
+                   (int(self.img_scale[1] * 2), int(self.img_scale[0] * 2)),
+                   self.pad_val,
+                   dtype=results['img_ir'].dtype)
+   
+           # mosaic center x, y
+           center_x = int(
+               random.uniform(*self.center_ratio_range) * self.img_scale[0])
+           center_y = int(
+               random.uniform(*self.center_ratio_range) * self.img_scale[1])
+           center_position = (center_x, center_y)
+   
+           loc_strs = ('top_left', 'top_right', 'bottom_left', 'bottom_right')
+           for i, loc in enumerate(loc_strs):
+               if loc == 'top_left':
+                   results_patch = copy.deepcopy(results)
+               else:
+                   results_patch = copy.deepcopy(results['mix_results'][i - 1])
+   
+               img_i = results_patch['img_rgb']
+               img_i_ir = results_patch['img_ir']
+               h_i, w_i = img_i.shape[:2]
+               # keep_ratio resize
+               scale_ratio_i = min(self.img_scale[1] / h_i,
+                                   self.img_scale[0] / w_i)
+               img_i = mmcv.imresize(
+                   img_i, (int(w_i * scale_ratio_i), int(h_i * scale_ratio_i)))
+               img_i_ir = mmcv.imresize(
+                   img_i_ir, (int(w_i * scale_ratio_i), int(h_i * scale_ratio_i)))
+   
+               # compute the combine parameters
+               paste_coord, crop_coord = self._mosaic_combine(
+                   loc, center_position, img_i.shape[:2][::-1])
+               x1_p, y1_p, x2_p, y2_p = paste_coord
+               x1_c, y1_c, x2_c, y2_c = crop_coord
+   
+               # crop and paste image
+               mosaic_img[y1_p:y2_p, x1_p:x2_p] = img_i[y1_c:y2_c, x1_c:x2_c]
+               mosaic_img_ir[y1_p:y2_p, x1_p:x2_p] = img_i_ir[y1_c:y2_c, x1_c:x2_c]
+   
+               # adjust coordinate
+               gt_bboxes_i = results_patch['gt_bboxes']
+               gt_bboxes_labels_i = results_patch['gt_bboxes_labels']
+               gt_ignore_flags_i = results_patch['gt_ignore_flags']
+   
+               padw = x1_p - x1_c
+               padh = y1_p - y1_c
+               gt_bboxes_i.rescale_([scale_ratio_i, scale_ratio_i])
+               gt_bboxes_i.translate_([padw, padh])
+               mosaic_bboxes.append(gt_bboxes_i)
+               mosaic_bboxes_labels.append(gt_bboxes_labels_i)
+               mosaic_ignore_flags.append(gt_ignore_flags_i)
+   
+           mosaic_bboxes = mosaic_bboxes[0].cat(mosaic_bboxes, 0)
+           mosaic_bboxes_labels = np.concatenate(mosaic_bboxes_labels, 0)
+           mosaic_ignore_flags = np.concatenate(mosaic_ignore_flags, 0)
+   
+           if self.bbox_clip_border:
+               mosaic_bboxes.clip_([2 * self.img_scale[1], 2 * self.img_scale[0]])
+           # remove outside bboxes
+           inside_inds = mosaic_bboxes.is_inside(
+               [2 * self.img_scale[1], 2 * self.img_scale[0]]).numpy()
+           mosaic_bboxes = mosaic_bboxes[inside_inds]
+           mosaic_bboxes_labels = mosaic_bboxes_labels[inside_inds]
+           mosaic_ignore_flags = mosaic_ignore_flags[inside_inds]
+   
+           results['img_rgb'] = mosaic_img
+           results['img_ir'] = mosaic_img_ir
+           results['img_shape'] = mosaic_img.shape[:2]
+           results['gt_bboxes'] = mosaic_bboxes
+           results['gt_bboxes_labels'] = mosaic_bboxes_labels
+           results['gt_ignore_flags'] = mosaic_ignore_flags
+           return results
+
+
+@TRANSFORMS.register_module()
+class MSRandomAffine(MMDET_RandomAffine):
+    def __init__(self, center=None, **kwargs):
+        super().__init__(**kwargs)
+        self.center = center
+    @cache_randomness
+    def _get_random_homography_matrix(self, height, width, center=None):
+            # Rotation
+            rotation_degree = random.uniform(-self.max_rotate_degree,
+                                             self.max_rotate_degree)
+            rotation_matrix = self._get_rotation_matrix(rotation_degree)
+    
+            # Scaling
+            scaling_ratio = random.uniform(self.scaling_ratio_range[0],
+                                           self.scaling_ratio_range[1])
+            scaling_matrix = self._get_scaling_matrix(scaling_ratio)
+    
+            # Shear
+            x_degree = random.uniform(-self.max_shear_degree,
+                                      self.max_shear_degree)
+            y_degree = random.uniform(-self.max_shear_degree,
+                                      self.max_shear_degree)
+            shear_matrix = self._get_shear_matrix(x_degree, y_degree)
+    
+            # Translation
+            trans_x = random.uniform(-self.max_translate_ratio,
+                                     self.max_translate_ratio) * width
+            trans_y = random.uniform(-self.max_translate_ratio,
+                                     self.max_translate_ratio) * height
+            translate_matrix = self._get_translation_matrix(trans_x, trans_y)
+
+            center_matrix = np.array(
+            [[1, 0., center[0]], [0., 1, center[1]], [0., 0., 1.]],
+            dtype=np.float32)
+            center_matrix_inv = np.array(
+            [[1, 0., -center[0]], [0., 1, -center[1]], [0., 0., 1.]],
+            dtype=np.float32)
+    
+            warp_matrix = (
+                translate_matrix @ center_matrix @ shear_matrix @ rotation_matrix 
+                @ scaling_matrix @ center_matrix_inv)
+            return warp_matrix
+    
+    @autocast_box_type()
+    def transform(self, results: dict) -> dict:
+            img = results['img_rgb']
+            img_ir = results['img_ir']
+            height = img.shape[0] + self.border[1] * 2
+            width = img.shape[1] + self.border[0] * 2
+            center = self.center if self.center is not None else (width / 2, height / 2)
+            warp_matrix = self._get_random_homography_matrix(height, width, center)
+    
+            img = cv2.warpPerspective(
+                img,
+                warp_matrix,
+                dsize=(width, height),
+                borderValue=self.border_val)
+            img_ir = cv2.warpPerspective(
+                img_ir,
+                warp_matrix,
+                dsize=(width, height),
+                borderValue=self.border_val)
+            results['img_rgb'] = img
+            results['img_ir'] = img_ir
+            results['img_shape'] = img.shape[:2]
+    
+            bboxes = results['gt_bboxes']
+            num_bboxes = len(bboxes)
+            if num_bboxes:
+                bboxes.project_(warp_matrix)
+                if self.bbox_clip_border:
+                    bboxes.clip_([height, width])
+                # remove outside bbox
+                valid_index = bboxes.is_inside([height, width]).numpy()
+                results['gt_bboxes'] = bboxes[valid_index]
+                results['gt_bboxes_labels'] = results['gt_bboxes_labels'][
+                    valid_index]
+                results['gt_ignore_flags'] = results['gt_ignore_flags'][
+                    valid_index]
+    
+                if 'gt_masks' in results:
+                    raise NotImplementedError('RandomAffine only supports bbox.')
+            return results
