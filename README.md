@@ -215,6 +215,13 @@ Below are the few-shot multispectral object detection results evaluating VLM arc
 If you find this work or codebase helpful in your research, please consider citing:
 
 ```bibtex
+@inproceedings{nkegoum2026words,
+  title     = {From Words to Wavelengths: VLMs for Few-Shot Multispectral Object Detection},
+  author    = {Nkegoum, Manuel and Pham, Minh-Tan and Avignon, Bruno and Fromont, {\'E}lisa and Lef{\`e}vre, S{\'e}bastien},
+  booktitle = {Proceedings of the 37th British Machine Vision Conference (BMVC)},
+  year      = {2026},
+  address   = {Lancaster, United Kingdom}
+}
 
 ```
 
